@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Zyra Ecoluxe | Natural Skincare</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    background: #fffaf0;
+    color: #2a2a2a;
+    scroll-behavior: smooth;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    background: #6a9a6a;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+    z-index: 100;
+  }
+  header .logo {
+    font-weight: 700;
+    font-size: 1.8rem;
+    color: #f0f4ef;
+    letter-spacing: 2px;
+  }
+  nav a {
+    color: #f0f4ef;
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+  }
+  nav a:hover {
+    color: #d1e7c2;
+  }
+  main {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px 80px;
+  }
+  .hero {
+    background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+    height: 320px;
+    border-radius: 15px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 40px;
+    color: #f7f9f6;
+    text-shadow: 0 3px 8px rgba(0,0,0,0.7);
+    margin-bottom: 60px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(106,154,106,0.5);
+    border-radius: 15px;
+    z-index: 0;
+  }
+  .hero-content {
+    position: relative;
+    max-width: 450px;
+    z-index: 1;
+  }
+  .hero-content h1 {
+    font-size: 3rem;
+    margin: 0 0 10px;
+    font-weight: 900;
+    letter-spacing: 4px;
+  }
+  .hero-content p {
+    font-size: 1.5rem;
+    font-weight: 600;
+    font-style: italic;
+    letter-spacing: 2px;
+  }
+  section.products {
+    margin-bottom: 60px;
+  }
+  section.products h2 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    text-align: center;
+    color: #4a664a;
+    margin-bottom: 30px;
+    letter-spacing: 1.8px;
+  }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(220px,1fr));
+    gap: 30px;
+  }
+  .product-card {
+    background: #f8f9f4;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(74,102,74,0.15);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 20px;
+  }
+  .product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 14px 30px rgba(74,102,74,0.3);
+  }
+  .product-img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-top: 20px;
+    box-shadow: 0 6px 18px rgba(74,102,74,0.15);
+  }
+  .product-info {
+    margin-top: 20px;
+    text-align: center;
+  }
+  .product-name {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #3d5c3d;
+    margin-bottom: 8px;
+  }
+  .product-price {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #5a7d5a;
+    margin-bottom: 15px;
+  }
+  .btn-buy {
+    background: #6a9a6a;
+    color: #f0f4ef;
+    padding: 10px 30px;
+    border: none;
+    border-radius: 30px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    font-size: 1rem;
+  }
+  .btn-buy:hover {
+    background: #558055;
+  }
+  section.contact {
+    background: #d7e4d7;
+    border-radius: 20px;
+    padding: 40px 25px;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(74,102,74,0.15);
+  }
+  section.contact h2 {
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: #3d5c3d;
+    margin-bottom: 25px;
+  }
+  section.contact p {
+    font-size: 1.2rem;
+    margin: 12px 0;
+    color: #2a3a2a;
+  }
+  section.contact a {
+    color: #4a664a;
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.3s ease;
+  }
+  section.contact a:hover {
+    border-color: #3d5c3d;
+  }
+  footer {
+    text-align: center;
+    font-size: 0.9rem;
+    padding: 15px 0;
+    color: #7b8c7b;
+    background: #f0f4ef;
+  }
+
+  /* Modal styles */
+  .modal {
+    display: none;
+    position: fixed;
+    z-index: 200;
+    left: 0; top: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+  .modal.active {
+    display: flex;
+  }
+  .modal-content {
+    background: #f9f9f4;
+    border-radius: 15px;
+    padding: 30px 25px;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: 0 10px 30px rgba(72,118,66,0.25);
+    position: relative;
+  }
+  .modal-content h3 {
+    margin-top: 0;
+    font-weight: 700;
+    color: #3d5c3d;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+  }
+  .modal-content label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #496f2d;
+  }
+  .modal-content input,
+  .modal-content textarea {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 18px;
+    border: 2px solid #a5c285;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+    resize: vertical;
+  }
+  .modal-content textarea {
+    min-height: 80px;
+  }
+  .modal-content button.submit-btn {
+    background: #6a9a6a;
+    color: #f0f4ef;
+    font-weight: 700;
+    padding: 12px 0;
+    width: 100%;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: background 0.3s ease;
+  }
+  .modal-content button.submit-btn:hover {
+    background: #558055;
+  }
+  .close-btn {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    font-size: 1.6rem;
+    background: transparent;
+    border: none;
+    color: #496f2d;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .thankyou-message {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #3d5c3d;
+    font-weight: 600;
+    margin-top: 10px;
+  }
+
+  @media (max-width: 600px) {
+    .hero-content h1 {
+      font-size: 2.2rem;
+    }
+    .hero-content p {
+      font-size: 1.1rem;
+    }
+    header {
+      flex-direction: column;
+      gap: 10px;
+      padding: 10px 20px;
+    }
+    nav a {
+      margin-left: 15px;
+      font-size: 0.9rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Zyra Ecoluxe</div>
+  <nav>
+    <a href="#products">Products</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" aria-label="Brand introduction">
+    <div class="hero-content">
+      <h1>Glow Nature; Glow Gorgeous</h1>
+      <p>Natural, Organic, Handmade Skincare</p>
+    </div>
+  </section>
+
+  <section class="products" id="products" aria-label="Product list">
+    <h2>Our Best Sellers</h2>
+    <div class="products-grid">
+
+      <!-- Product Card Template -->
+      <article class="product-card" tabindex="0" data-product="Aloevera Gel" data-price="₹90">
+        <img src=".\IMAGES\ALOVERAGEL.jpg" alt="Aloevera Gel" class="product-img" />
+        <div class="product-info">
+          <h3 class="product-name">Aloevera Gel</h3>
+          <p class="product-price">₹90</p>
+          <button class="btn-buy" aria-label="Buy Aloevera Gel">Buy Now</button>
+        </div>
+      </article>
+
+      <article class="product-card" tabindex="0" data-product="Redwine Gel" data-price="₹90">
+        <img src=".\IMAGES\REDWINE GEL.jpg" alt="Redwine Gel" class="product-img" />
+        <div class="product-info">
+          <h3 class="product-name">Redwine Gel</h3>
+          <p class="product-price">₹90</p>
+          <button class="btn-buy" aria-label="Buy Redwine Gel">Buy Now</button>
+        </div>
+      </article>
+
+      <article class="product-card" tabindex="0" data-product="Facial Bomb" data-price="₹20">
+        <img src=".\IMAGES\FACIAL BOMB.jpg" alt="Facial Bomb" class="product-img" />
+        <div class="product-info">
+          <h3 class="product-name">Facial Bomb</h3>
+          <p class="product-price">₹20</p>
+          <button class="btn-buy" aria-label="Buy Facial Bomb">Buy Now</button>
+        </div>
+      </article>
+
+      <article class="product-card" tabindex="0" data-product="Lip Balm" data-price="₹50">
+        <img src=".\IMAGES\LIPBALM.jpg" alt="Lip Balm" class="product-img" />
+        <div class="product-info">
+          <h3 class="product-name">Lip Balm</h3>
+          <p class="product-price">₹50</p>
+          <button class="btn-buy" aria-label="Buy Lip Balm">Buy Now</button>
+        </div>
+      </article>
+
+      <article class="product-card" tabindex="0" data-product="Kumkumathi Oil" data-price="₹250">
+        <img src=".\IMAGES\KUMKUMATHI OIL.jpg" alt="Kumkumathi Oil" class="product-img" />
+        <div class="product-info">
+          <h3 class="product-name">Kumkumathi Oil</h3>
+          <p class="product-price">₹250</p>
+          <button class="btn-buy" aria-label="Buy Kumkumathi Oil">Buy Now</button>
+        </div>
+      </article>
+
+      <article class="product-card" tabindex="0" data-product="Soap" data-price="₹100">
+        <img src=".\IMAGES\GOATMILK SOAP.jpg" alt="Soap" class="product-img" />
+        <div class="product-info">
+          <h3 class="product-name">Soap</h3>
+          <p class="product-price">₹100</p>
+          <button class="btn-buy" aria-label="Buy Soap">Buy Now</button>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-label="Contact information">
+    <h2>Contact Us</h2>
+    <p>Phone: <a href="tel:+919342614498">9342614498</a></p>
+    <p>Instagram: <a href="https://instagram.com/zyra_ecoluxe" target="_blank" rel="noopener noreferrer">@zyra_ecoluxe</a></p>
+    <p>
+  Mail us at: 
+  <a href="mailto:zyraecoluxe@gmail.com" style="color:#1a73e8; text-decoration:none;">
+    zyraecoluxe@gmail.com
+  </a>
+</p>
+  </section>
+</main>
+
+<!-- Modal for Customer Details -->
+<div class="modal" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc">
+  <div class="modal-content">
+    <button class="close-btn" aria-label="Close form">&times;</button>
+    <h3 id="modalTitle">Order Details</h3>
+    <p id="modalDesc" style="color:#496f2d; font-weight:600;">Fill your details to complete the purchase of <span id="productName"></span> (<span id="productPrice"></span>)</p>
+    <form id="orderForm" novalidate>
+      <label for="name">Name *</label>
+      <input type="text" id="name" name="name" placeholder="Your full name" required />
+
+      <label for="address">Address *</label>
+      <textarea id="address" name="address" placeholder="Your delivery address" required></textarea>
+
+      <label for="phone">Phone Number *</label>
+      <input type="tel" id="phone" name="phone" placeholder="10-digit number" pattern="[0-9]{10}" required />
+
+      <label for="email">Email *</label>
+      <input type="email" id="email" name="email" placeholder="example@mail.com" required />
+
+      <button type="submit" class="submit-btn">Submit Order</button>
+    </form>
+    <p class="thankyou-message" id="thankYouMessage" style="display:none;">Thank you for your order! We will contact you soon.</p>
+  </div>
+</div>
+<<h2 style="text-align:center; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">Customer Star Ratings</h2>
+
+<div id="reviews" style="max-width: 600px; margin: 20px auto;">
+  <!-- Reviews will appear here -->
+</div>
+<form id="reviewForm" style="max-width: 600px; margin: auto; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+  <input type="text" id="productName" placeholder="Product Name" required
+         style="width: 100%; padding: 10px; margin-bottom: 15px; font-size: 16px; border-radius: 5px; border: 1px solid #ccc;">
+
+  <input type="email" id="email" placeholder="Your Email" required
+         style="width: 100%; padding: 10px; margin-bottom: 15px; font-size: 16px; border-radius: 5px; border: 1px solid #ccc;">
+
+  <label for="stars" style="font-weight: bold;">Star Rating:</label>
+  <select id="stars" required
+          style="width: 100%; padding: 10px; font-size: 16px; margin-bottom: 20px; border-radius: 5px; border: 1px solid #ccc;">
+    <option value="" disabled selected>Select rating</option>
+    <option value="5">★★★★★ (5)</option>
+    <option value="4">★★★★ (4)</option>
+    <option value="3">★★★ (3)</option>
+    <option value="2">★★ (2)</option>
+    <option value="1">★ (1)</option>
+  </select>
+
+  <button type="submit" style="width: 100%; padding: 12px; background-color: #4CAF50; color: white; font-size: 18px; border:none; border-radius: 5px; cursor: pointer;">
+    Submit Rating
+  </button>
+</form>
+
+<script>
+  const reviewForm = document.getElementById('reviewForm');
+  const reviewsDiv = document.getElementById('reviews');
+
+  reviewForm.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const productName = document.getElementById('productName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const stars = parseInt(document.getElementById('stars').value);
+
+    // Simple email validation (HTML5 also does, but this is extra check)
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      alert('Please enter a valid email address.');
+      return;
+    }
+
+    // Create star display (colored stars)
+    let starDisplay = '';
+    for(let i = 0; i < stars; i++) {
+      starDisplay += '⭐';
+    }
+    for(let i = stars; i < 5; i++) {
+      starDisplay += '☆';
+    }
+
+    // Create review card div
+    const newReview = document.createElement('div');
+    newReview.style.backgroundColor = '#fff';
+    newReview.style.border = '1px solid #ddd';
+    newReview.style.boxShadow = '0 2px 5px rgba(0,0,0,0.1)';
+    newReview.style.padding = '15px 20px';
+    newReview.style.marginBottom = '15px';
+    newReview.style.borderRadius = '8px';
+    newReview.style.display = 'flex';
+    newReview.style.justifyContent = 'space-between';
+    newReview.style.alignItems = 'center';
+    newReview.style.fontSize = '16px';
+    newReview.style.fontWeight = '600';
+    newReview.style.fontFamily = "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif";
+    newReview.style.flexDirection = 'column';
+    newReview.style.gap = '8px';
+
+    newReview.innerHTML = `
+      <div><strong>Product:</strong> ${productName}</div>
+      <div><strong>Email:</strong> <a href="mailto:${email}" style="color: #1a73e8; text-decoration: none;">${email}</a></div>
+      <div style="color: #FFD700; font-size: 22px;">${starDisplay}</div>
+    `;
+
+    reviewsDiv.appendChild(newReview);
+
+    reviewForm.reset();
+  });
+  const reviewForm = document.getElementById('reviewForm');
+
+  reviewForm.addEventListener('submit', function(event) {
+    event.preventDefault();
+    alert('Form submitted!');
+  });
+</script>
+<script>
+  const buyButtons = document.querySelectorAll('.btn-buy');
+  const modal = document.getElementById('orderModal');
+  const closeBtn = document.querySelector('.close-btn');
+  const productNameSpan = document.getElementById('productName');
+  const productPriceSpan = document.getElementById('productPrice');
+  const orderForm = document.getElementById('orderForm');
+  const thankYouMessage = document.getElementById('thankYouMessage');
+
+  // Open modal when Buy Now is clicked
+  buyButtons.forEach(button => {
+    button.addEventListener('click', (e) => {
+      const card = e.target.closest('.product-card');
+      const product = card.dataset.product;
+      const price = card.dataset.price;
+
+      productNameSpan.textContent = product;
+      productPriceSpan.textContent = price;
+
+      modal.classList.add('active');
+    });
+  });
+
+  // Close modal
+  closeBtn.addEventListener('click', () => {
+    modal.classList.remove('active');
+    orderForm.style.display = 'block';
+    thankYouMessage.style.display = 'none';
+    orderForm.reset();
+  });
+
+  // Handle form submit
+  orderForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    // Simple validation
+    if (!orderForm.checkValidity()) {
+      alert('Please fill all required fields correctly.');
+      return;
+    }
+
+    // Hide form & show thank-you message
+    orderForm.style.display = 'none';
+    thankYouMessage.style.display = 'block';
+  });
+
+  // Close modal when clicking outside the content
+  window.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      modal.classList.remove('active');
+      orderForm.style.display = 'block';
+      thankYouMessage.style.display = 'none';
+      orderForm.reset();
+    }
+  });
+</script>
+</body>
+</html>
